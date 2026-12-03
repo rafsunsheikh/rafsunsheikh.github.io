@@ -7,10 +7,11 @@ author_profile: true
 
 {% include base_path %}
 
-Applications I have built that you can open and use right now in your browser.
+Applications I have built that you can use right now, in your browser or as a free download.
 
 | Project | What it does | Open it |
 |---|---|---|
+| **Wright Board** | A whiteboard your coding agents can draw on. You draw with the mouse, Claude Code draws through MCP, and every change an agent makes can be undone. Free for Mac, Windows and Linux. | [Website](https://rafsunsheikh.github.io/wright-board-app/) · [Download](https://github.com/rafsunsheikh/wright-board-app/releases/latest) |
 | **GSO-1** | The staff officer for your machine: every project you own, running, healthy, and one click from started. | [Website](https://rafsunsheikh.github.io/gso-1/) · [Ops Room](https://rafsunsheikh.github.io/gso-1/ops-room.html) |
 | **The Chronicle of Light** | Explore Islamic history through a timeline, a map of events, and a 3-D network of people and places. | [Open](https://rafsunsheikh.github.io/The-Chronicle-of-Light/) |
 | **Prometheus** | A private workshop for a few good tools. First tool: Socrates, which turns a book into a structured summary. | [Open](https://rafsunsheikh.github.io/prometheus/) |
