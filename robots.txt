@@ -1,0 +1,7 @@
+# Hand-written so it can list the sitemap of every project on this address.
+# (jekyll-sitemap only writes robots.txt when this file does not exist.)
+User-agent: *
+Allow: /
+
+Sitemap: https://rafsunsheikh.github.io/sitemap.xml
+Sitemap: https://rafsunsheikh.github.io/straya/sitemap.xml
