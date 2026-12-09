@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-3/
 title: "An efficient transfer learning model for predicting forged (handwritten) signature"
 excerpt: "Signature Fraud Detection"
 collection: portfolio
 date: 2021-12-01
+short_title: "Forged signature detection"
+kinds: [ai]
+summary: "Transfer learning that spots forged handwritten signatures with 96.7% accuracy."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/signatureFraud"
 ---
 
 **Location:** Military Institute of Science and Technology, Dhaka, Bangladesh

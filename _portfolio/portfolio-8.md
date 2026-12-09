@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-8/
 title: "Ask-Uon: Chat with your University"
 excerpt: "AI Chatbot"
 collection: portfolio
 date: 2023-05-01
+short_title: "Ask-UoN"
+kinds: [ai]
+summary: "A chatbot that answers questions from the University of Newcastle's web pages."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/ask_uon"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

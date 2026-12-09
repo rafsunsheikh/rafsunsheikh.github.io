@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-29/
 title: "Blockchain Development: Solidity Learning and a First dApp"
 excerpt: "Smart contracts and dApps"
 collection: portfolio
 date: 2024-07-01
+short_title: "Solidity and a first dApp"
+kinds: [chain]
+summary: "Solidity exercises, then a first decentralised app."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/simple_candidates_dapps"
 ---
 
 **Timeline:** July 2024 - August 2026

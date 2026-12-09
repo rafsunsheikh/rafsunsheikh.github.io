@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-20/
 title: "ClassCaption: Live Offline Lecture Translation"
 excerpt: "Real-time captioning"
 collection: portfolio
 date: 2026-07-01
+short_title: "ClassCaption"
+kinds: [ai, tools]
+summary: "Live captions and translation for lectures, fully offline."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/ClassCaption"
 ---
 
 **Timeline:** July 2026

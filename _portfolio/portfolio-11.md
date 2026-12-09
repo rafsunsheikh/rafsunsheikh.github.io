@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-11/
 title: "Building a Conversational Web Application for PDF Documents using Mistral-7B-v0.1"
 excerpt: "Chatbot Web-application"
 collection: portfolio
 date: 2023-10-01
+short_title: "PDF chat with Mistral-7B"
+kinds: [ai]
+summary: "Ask questions of PDF documents with the Mistral-7B model."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/chat_with_multiple_docs"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-4/
 title: "Artificial Intelligence (AI) Surveillance Tower (AIST)"
 excerpt: "AI Surveillance System"
 collection: portfolio
 date: 2021-03-01
+short_title: "AI Surveillance Tower (AIST)"
+kinds: [army, ai]
+summary: "An AI surveillance tower, built at MIST from June 2020 to March 2021."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/IDP_AIST"
 ---
 
 **Location:** Military Institute of Science and 

@@ -1,0 +1,81 @@
+---
+layout: wb
+title: "Weekend projects: MD Rafsun Sheikh"
+description: "150+ weekend builds by MD Rafsun Sheikh: AI tools, blockchain experiments, dashboards and small apps, with the ones that are live today."
+permalink: /projects/
+redirect_from:
+  - /portfolio/
+  - /live-projects/
+---
+{%- comment -%}
+  Built from _data/projects.yml (kinds and the live cards) and every file in _portfolio/ (kinds, short_title,
+  summary, links in the front matter). A new project file shows up here by itself, newest first.
+{%- endcomment -%}
+{%- assign rots = "-1.5,1.2,-0.6,1.8,-1.1,0.8,-1.8,1.4" | split: "," -%}
+{%- assign live = site.data.projects.live -%}
+{%- assign kinds = site.data.projects.kinds -%}
+{%- assign all = site.portfolio | sort: "date" | reverse -%}
+{%- capture ext -%}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{%- endcapture -%}
+<section class="hero page-hero dots" id="top">
+  <div class="wrap page-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
+      <h1 class="hero-title page-title">Weekend <span class="hl">projects<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 6, 120 5, 196 11"/></svg></span></h1>
+      <p class="page-sub">150+ builds, from his Bachelor's days until now: AI tools, blockchain experiments, dashboards and small apps. {{ live.size }} are live today. {{ all.size }} have their own page so far, and the rest join them a few at a time.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#live">See what is live</a><a class="btn btn-secondary" href="https://github.com/rafsunsheikh">Code on GitHub</a></div>
+    </div>
+    <div class="facts" aria-label="At a glance"><div class="face note fact" style="--r:-2.5deg" data-r="-2.5"><p class="note-big">150+</p><p>builds</p></div><div class="face note fact note--teal" style="--r:1.8deg" data-r="1.8"><p class="note-big">{{ live.size }}</p><p>live now</p></div><div class="face note fact note--rose" style="--r:-1.2deg" data-r="-1.2"><p class="note-big">{{ all.size }}</p><p>with a page</p></div></div>
+  </div>
+</section>
+<section class="block" id="live" aria-labelledby="live-h">
+  <div class="wrap">
+    <div class="block-head"><h2 id="live-h">Live now</h2><p>Open them in your browser. Drag a card on the board, or draw on it with the tools on the left.</p></div>
+    <div class="board dots board--flow" id="live-board" data-board style="--cols:4">
+{%- for l in live %}
+{%- assign r = forloop.index0 | modulo: 8 %}
+<article class="item" id="live-{{ l.shot }}"><div class="lift"><div class="face card" style="--r:{{ rots[r] }}deg" data-r="{{ rots[r] }}">
+<span class="pin" aria-hidden="true"></span>
+<img src="/images/shots/{{ l.shot }}.jpg" width="1440" height="900" loading="lazy" alt="{{ l.alt | escape }}">
+<h3><a href="{{ l.url }}">{{ l.title | escape }}{{ ext }}</a></h3>
+<p>{{ l.text | escape }}</p>
+</div></div></article>
+{%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="block" id="all" aria-labelledby="all-h" data-filter data-noun="projects">
+  <div class="wrap">
+    <div class="block-head"><h2 id="all-h">Every project with a page</h2><p>Newest first. Search by a word, or pick a kind.</p></div>
+    <div class="toolbar">
+      <label class="find"><span class="sr-only">Search projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Try chatbot, blockchain or PyPI" autocomplete="off"></label>
+      <p class="count" aria-hidden="true"></p>
+    </div>
+    <div class="toolbar"><div class="filters" role="group" aria-label="Filter by kind"><button class="fchip" type="button" data-value="all" aria-pressed="true">All<span class="n">{{ all.size }}</span></button>
+{%- for k in kinds -%}
+{%- assign n = 0 -%}{%- for p in all -%}{%- if p.kinds contains k.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<button class="fchip" type="button" data-value="{{ k.id }}" aria-pressed="false">{{ k.label }}<span class="n">{{ n }}</span></button>
+{%- endfor -%}
+</div></div>
+    <div class="empty" hidden><p>Nothing matches that yet.</p><button class="btn btn-secondary" type="button" data-reset>Show everything again</button></div>
+    <div class="board dots board--flow" id="all-board" data-board style="--cols:4">
+{%- for p in all %}
+{%- assign r = forloop.index0 | modulo: 8 -%}
+{%- assign k0 = p.kinds | first -%}
+{%- assign tint = "" -%}{%- assign labels = "" -%}
+{%- for id in p.kinds -%}{%- for k in kinds -%}{%- if k.id == id -%}
+{%- if forloop.parentloop.first -%}{%- assign tint = k.tint -%}{%- assign labels = k.label -%}{%- else -%}{%- assign labels = labels | append: ", " | append: k.label -%}{%- endif -%}
+{%- endif -%}{%- endfor -%}{%- endfor %}
+<article class="item" id="pf-{{ p.slug | remove: 'portfolio-' }}" data-tags="{{ p.kinds | join: ' ' }}"><div class="lift"><div class="face note idx{% if tint != '' %} {{ tint }}{% endif %}" style="--r:{{ rots[r] }}deg" data-r="{{ rots[r] }}">
+<p class="note-meta"><span>{{ p.date | date: "%b %Y" }}</span><span>{{ labels }}</span></p>
+<h3><a href="{{ p.url }}">{{ p.short_title | default: p.title | escape }}</a></h3>
+<p>{{ p.summary | default: p.excerpt | strip_html | escape }}</p>
+<div class="mats">{% if p.links %}{% for l in p.links %}<a class="mat" href="{{ l.url }}">{{ l.label | escape }}</a>{% endfor %}{% else %}<span class="mat mat--soon">Story only</span>{% endif %}</div>
+</div></div></article>
+{%- endfor %}
+    </div>
+    <div class="sec-foot"><article class="item" id="workshop"><div class="lift"><div class="face note note--cream stack" style="--r:-1.5deg" data-r="-1.5">
+<p class="note-big">In the workshop</p>
+<p>About 120 more builds, from his Bachelor's, Army and PhD years, are being polished. Each one gets a page with its code and its story.</p>
+</div></div></article></div>
+  </div>
+</section>

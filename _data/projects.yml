@@ -1,0 +1,60 @@
+# Projects page data. Kinds are the filter chips; tint is the note colour class.
+# Each project file in _portfolio/ lists its kinds, a one-line summary and its links in its front matter.
+kinds:
+  - id: ai
+    label: "AI and LLMs"
+    tint: ""
+  - id: chain
+    label: "Blockchain"
+    tint: "note--teal"
+  - id: data
+    label: "Data and dashboards"
+    tint: "note--orange"
+  - id: tools
+    label: "Tools and apps"
+    tint: "note--rose"
+  - id: army
+    label: "Army"
+    tint: "note--paper"
+# Live now: screenshots live in /images/shots/<shot>.jpg
+live:
+  - shot: straya
+    title: "Straya"
+    url: "https://rafsunsheikh.github.io/straya/"
+    alt: "Straya: a hex map of Australia with data lenses"
+    text: "Explore Australia on a hex map, from states down to suburbs, with data lenses, six dashboards and map games."
+  - shot: wright-board
+    title: "Wright Board"
+    url: "https://rafsunsheikh.github.io/wright-board-app/"
+    alt: "Wright Board: a whiteboard with notes and shapes drawn by a coding agent"
+    text: "A whiteboard your coding agents can draw on, and every change can be undone. Free for Mac, Windows and Linux."
+  - shot: gso-1
+    title: "GSO-1"
+    url: "https://rafsunsheikh.github.io/gso-1/"
+    alt: "GSO-1: a dashboard of local projects and their health"
+    text: "The staff officer for your machine: every project you own, running, healthy, one click from started."
+  - shot: chronicle
+    title: "The Chronicle of Light"
+    url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
+    alt: "The Chronicle of Light: a timeline of Islamic history"
+    text: "Islamic history through a timeline, a map of events and a 3-D network of people and places."
+  - shot: prometheus
+    title: "Prometheus"
+    url: "https://rafsunsheikh.github.io/prometheus/"
+    alt: "Prometheus: an AI book summariser"
+    text: "AI tools that summarise books, with Socrates alongside."
+  - shot: election
+    title: "Bangladesh 2026 Election"
+    url: "https://rafsunsheikh.github.io/bangladesh_2026_election_visual_analysis.html"
+    alt: "Bangladesh 2026 election dashboard with charts and a map"
+    text: "An interactive dashboard of location and sentiment insights from election coverage."
+  - shot: bd-map
+    title: "Bangladesh location map"
+    url: "https://rafsunsheikh.github.io/bangladesh_interactive_location_map.html"
+    alt: "An interactive map of places in Bangladesh"
+    text: "An interactive map of locations across Bangladesh."
+  - shot: mancala
+    title: "Mancala"
+    url: "https://rafsunsheikh.github.io/mancala/"
+    alt: "Mancala: a board game played in the browser"
+    text: "The old seed-sowing board game, to play in your browser."

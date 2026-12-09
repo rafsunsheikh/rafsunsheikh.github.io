@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-19/
 title: "Audio Transcriber: Fully Offline Speech to Text"
 excerpt: "Offline transcription app"
 collection: portfolio
 date: 2026-06-01
+short_title: "Audio Transcriber"
+kinds: [ai, tools]
+summary: "Speech to text that runs fully offline."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/audio-transcriber"
 ---
 
 **Timeline:** June 2026 - July 2026

@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-28/
 title: "Stop Vote Rigging: IPFS and Blockchain Election Results Server"
 excerpt: "Election integrity backend"
 collection: portfolio
 date: 2026-02-01
+short_title: "Stop Vote Rigging"
+kinds: [chain]
+summary: "An IPFS and blockchain server for publishing election results."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/ipfs_pin_server"
 ---
 
 **Timeline:** February 2026 - March 2026

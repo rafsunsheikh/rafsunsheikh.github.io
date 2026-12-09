@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-30/
 title: "QS Ranking Simulator Apps"
 excerpt: "University ranking what-if tools"
 collection: portfolio
 date: 2025-06-01
+short_title: "QS Ranking Simulator"
+kinds: [data]
+summary: "What-if tools for QS university rankings."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/QS-Ranking-Apps"
 ---
 
 **Timeline:** June 2025 - August 2025

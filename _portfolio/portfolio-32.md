@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-32/
 title: "pdfdown: Research PDFs to Clean Markdown"
 excerpt: "Terminal app (TUI) for converting PDFs"
 collection: portfolio
 date: 2026-11-01
+short_title: "pdfdown: research PDFs to clean Markdown"
+kinds: [tools, ai]
+summary: "A terminal app that turns research PDFs into clean Markdown, figures and equations included."
+links:
+  - label: "PyPI"
+    url: "https://pypi.org/project/pdfdown/"
 ---
 
 ![pdfdown converting a physics paper in the terminal](/images/portfolio/pdfdown-demo.gif)

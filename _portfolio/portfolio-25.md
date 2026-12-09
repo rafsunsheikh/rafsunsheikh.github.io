@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-25/
 title: "Topic Modelling of NCAA College Sport News Coverage"
 excerpt: "NLP and topic modelling"
 collection: portfolio
 date: 2025-10-01
+short_title: "NCAA news topic modelling"
+kinds: [data, ai]
+summary: "Topic modelling of news coverage of US college sport."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/ncaa_analysis"
 ---
 
 **Timeline:** October 2025

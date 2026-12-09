@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-12/
 title: "Upscaling images using EDSR and LapSRN"
 excerpt: "AI Image Upscaling"
 collection: portfolio
 date: 2023-12-01
+short_title: "Image upscaling"
+kinds: [ai]
+summary: "Sharper images from two super-resolution models, EDSR and LapSRN."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/image_upscaling"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

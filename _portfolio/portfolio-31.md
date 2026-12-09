@@ -1,8 +1,18 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-31/
 title: "vizdesk: From Spreadsheet to Clear Charts in Your Terminal"
 excerpt: "Terminal app (TUI) for data cleaning and charts"
 collection: portfolio
 date: 2026-10-30
+short_title: "vizdesk: spreadsheet to clear charts"
+kinds: [tools, data]
+summary: "A terminal app that cleans a spreadsheet and draws clear charts from it."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/vizdesk"
+  - label: "PyPI"
+    url: "https://pypi.org/project/vizdesk/"
 ---
 
 ![vizdesk walking through the Titanic dataset in the terminal](https://raw.githubusercontent.com/rafsunsheikh/vizdesk/main/docs/images/vizdesk-demo.gif)

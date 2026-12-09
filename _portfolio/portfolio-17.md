@@ -1,8 +1,18 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-17/
 title: "Prometheus and Socrates: AI Book Summariser"
 excerpt: "AI tools suite"
 collection: portfolio
 date: 2026-09-01
+short_title: "Prometheus and Socrates"
+kinds: [ai]
+summary: "AI tools that summarise books."
+links:
+  - label: "Live"
+    url: "https://rafsunsheikh.github.io/prometheus/"
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/prometheus"
 ---
 
 **Timeline:** September 2026

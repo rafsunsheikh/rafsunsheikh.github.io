@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-24/
 title: "The Data Scientist's Handbook"
 excerpt: "Open reference and notebooks"
 collection: portfolio
 date: 2026-05-01
+short_title: "The Data Scientist's Handbook"
+kinds: [data]
+summary: "An open reference with notebooks."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/data-scientists-handbook"
 ---
 
 **Timeline:** May 2026 - June 2026

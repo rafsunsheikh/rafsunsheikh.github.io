@@ -1,0 +1,52 @@
+<!doctype html>
+{%- comment -%}
+  Whiteboard layout (option 9). Every main page uses it; wb-single wraps it for posts, projects and courses.
+  Styles: /assets/wb/wb.css. Behaviour: /assets/wb/wb.js. GSAP, ScrollTrigger and Lenis are local copies.
+{%- endcomment -%}
+{%- assign wb_title = page.title | default: site.title -%}
+{%- if page.layout == "wb-single" -%}{%- assign wb_title = page.title | append: ": MD Rafsun Sheikh" -%}{%- endif -%}
+{%- assign wb_desc = page.description | default: page.excerpt | default: site.wb_description | strip_html | normalize_whitespace | truncate: 200 -%}
+{%- assign wb_image = page.header.teaser | default: page.image | default: "/images/pp.jpeg" -%}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ wb_title | escape }}</title>
+<meta name="description" content="{{ wb_desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="MD Rafsun Sheikh">
+<meta property="og:title" content="{{ wb_title | escape }}">
+<meta property="og:description" content="{{ wb_desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ wb_image | absolute_url }}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fafaf7">
+<link rel="icon" href="/images/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="MD Rafsun Sheikh: new articles" href="/feed.xml">
+<script>(function(){var d=document.documentElement;d.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},2500)}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Caveat:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/wb/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/wb/wb.css?v={{ site.time | date: '%s' }}">
+{% if jekyll.environment == "production" %}{% include analytics.html %}{% endif %}
+</head>
+<body class="wb-{{ page.wb_kind | default: 'page' }}">
+{% include wb/header.html %}
+
+<main id="main">
+{{ content }}
+{% include wb/band.html %}
+</main>
+
+{% include wb/footer.html %}
+
+<p class="sr-only" id="say" aria-live="polite"></p>
+{% include wb/tools.html %}
+<script src="/assets/wb/vendor/gsap.min.js"></script>
+<script src="/assets/wb/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/wb/vendor/lenis.min.js"></script>
+<script src="/assets/wb/wb.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
