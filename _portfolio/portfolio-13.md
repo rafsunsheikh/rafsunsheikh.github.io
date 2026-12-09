@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-13/
 title: "Building a Document-Driven Chat Application with Streamlit and LlamaCPP"
 excerpt: "Chatbot Web App"
 collection: portfolio
 date: 2024-02-01
+short_title: "Document chat with LlamaCPP"
+kinds: [ai]
+summary: "Chat with your own documents, run locally with Streamlit and LlamaCPP."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/learning_llm"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

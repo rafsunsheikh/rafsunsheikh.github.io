@@ -1,8 +1,18 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-15/
 title: "GSO-1: The Staff Officer for Your Machine"
 excerpt: "Local application registry and launcher"
 collection: portfolio
 date: 2026-06-01
+short_title: "GSO-1"
+kinds: [tools]
+summary: "The staff officer for your machine: a local registry and launcher for every project you own."
+links:
+  - label: "Live"
+    url: "https://rafsunsheikh.github.io/gso-1/"
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/gso-1"
 ---
 
 **Timeline:** June 2026 - Present

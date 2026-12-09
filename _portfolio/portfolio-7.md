@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-7/
 title: "Business Alumni Employability"
 excerpt: "ML Web Application"
 collection: portfolio
 date: 2023-03-01
+short_title: "Business Alumni Employability"
+kinds: [ai, data]
+summary: "A machine learning web app on the employability of business school graduates."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/business_alumni_employability"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

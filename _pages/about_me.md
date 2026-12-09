@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: wb-single
 title: "About Me"
 permalink: /about_me/
 author_profile: true
@@ -178,8 +178,8 @@ redirect_from:
 ## Major Achievements
 
 * **Surveillance & Security Establishment Project — FDMN Camps, Cox’s Bazar** *(Feb 2022 – Dec 2023)*
-  **Project Cost:** BDT 12.7 Crore
-  Led **150+** engineers/technicians; deployed **2000+** cameras across **81 km** of remote, hilly terrain.
+  **Project Cost:** US$1.4 million
+  Led a team of engineers and technicians; deployed **2000+** cameras across **81 km** of remote, hilly terrain.
 
 * **Construction of Shorobor Community Complex — 10 Infantry Division** *(Mar 2023 – Apr 2024)*
   **Project Cost:** BDT 5.65 Crore

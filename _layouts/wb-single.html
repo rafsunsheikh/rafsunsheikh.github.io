@@ -1,0 +1,72 @@
+---
+layout: wb
+---
+{%- comment -%}
+  One sheet of paper pinned to the board: posts, projects, courses, papers and talks.
+  The side note holds the facts a reader looks for first (when, where, links); the sheet holds the text.
+{%- endcomment -%}
+{%- case page.collection -%}
+  {%- when "posts" -%}{%- assign back_url = "/writing/" -%}{%- assign back_label = "Writing" -%}
+  {%- when "portfolio" -%}{%- assign back_url = "/projects/" -%}{%- assign back_label = "Projects" -%}
+  {%- when "teaching" -%}{%- assign back_url = "/teaching/" -%}{%- assign back_label = "Teaching" -%}
+  {%- when "publications" -%}{%- assign back_url = "/research/" -%}{%- assign back_label = "Research" -%}
+  {%- when "talks" -%}{%- assign back_url = "/research/" -%}{%- assign back_label = "Research" -%}
+  {%- else -%}{%- assign back_url = "/" -%}{%- assign back_label = "Home" -%}
+{%- endcase -%}
+{%- assign topics = "ai:AI and code,chain:Blockchain,life:Life and faith" | split: "," -%}
+<section class="sheet-wrap dots" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{% if back_url != "/" %}<a href="{{ back_url }}">{{ back_label }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page" class="crumb-here">{{ page.title | strip_html }}</span></nav>
+    <div class="sheet-grid">
+      <article class="sheet" aria-labelledby="sheet-h">
+        <header class="sheet-head">
+          {%- if page.collection == "posts" and page.topic -%}
+            {%- for t in topics -%}{%- assign kv = t | split: ":" -%}{%- if kv[0] == page.topic -%}<span class="topic topic--{{ kv[0] }}">{{ kv[1] }}</span>{%- endif -%}{%- endfor -%}
+          {%- endif %}
+          <h1 class="sheet-title" id="sheet-h">{{ page.title | strip_html }}</h1>
+          {%- if page.collection == "posts" %}
+          <p class="sheet-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% assign words = content | strip_html | number_of_words %}<span>{% if words < 360 %}1 minute read{% else %}{{ words | divided_by: 180 }} minute read{% endif %}</span></p>
+          {%- endif %}
+        </header>
+        <div class="prose">
+{{ content }}
+        </div>
+      </article>
+
+      <aside class="sheet-side" aria-label="At a glance">
+        <div class="face note{% if page.collection == 'teaching' %} note--teal{% elsif page.collection == 'publications' or page.collection == 'talks' %} note--paper{% endif %} side-note" style="--r:-1.5deg">
+          <dl class="kv">
+            {%- if page.collection == "teaching" or page.collection == "talks" -%}
+              {%- if page.type -%}<div><dt>Role</dt><dd>{{ page.type }}</dd></div>{%- endif -%}
+            {%- endif -%}
+            {%- if page.venue -%}<div><dt>Where</dt><dd>{{ page.venue }}</dd></div>{%- endif -%}
+            {%- if page.location -%}<div><dt>Place</dt><dd>{{ page.location }}</dd></div>{%- endif -%}
+            {%- if page.collection != "posts" and page.date -%}<div><dt>When</dt><dd>{{ page.date | date: "%B %Y" }}</dd></div>{%- endif -%}
+            {%- if page.collection == "posts" -%}<div><dt>Published</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>{%- endif -%}
+          </dl>
+          <div class="mats">
+            {%- if page.paperurl -%}<a class="mat" href="{{ page.paperurl }}">Read the paper</a>{%- endif -%}
+            {%- if page.citation -%}<button class="mat" type="button" data-cite="{{ page.citation | strip_html | escape }}">Copy citation</button>{%- endif -%}
+            <button class="mat" type="button" data-copy="{{ page.url }}">Copy link</button>
+          </div>
+        </div>
+        {%- if back_url != "/" %}
+        <a class="btn btn-secondary side-back" href="{{ back_url }}">All of {{ back_label | downcase }}</a>
+        {%- endif %}
+      </aside>
+    </div>
+
+    {%- if page.collection == "posts" or page.collection == "portfolio" -%}
+      {%- assign docs = site[page.collection] | sort: "date" | reverse -%}
+      {%- if page.collection == "posts" -%}{%- assign docs = site.posts -%}{%- endif -%}
+      {%- for d in docs -%}{%- if d.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {%- assign newer_i = i | minus: 1 -%}{%- assign older_i = i | plus: 1 -%}
+      {%- if newer_i >= 0 -%}{%- assign newer = docs[newer_i] -%}{%- endif -%}
+      {%- assign older = docs[older_i] -%}
+    <nav class="sheet-next" aria-label="More {{ back_label | downcase }}">
+      {%- if older -%}<a class="next-card" href="{{ older.url }}"><span class="next-dir">Older</span><span class="next-t">{{ older.title | strip_html }}</span></a>{%- endif -%}
+      {%- if newer -%}<a class="next-card next-card--r" href="{{ newer.url }}"><span class="next-dir">Newer</span><span class="next-t">{{ newer.title | strip_html }}</span></a>{%- endif -%}
+    </nav>
+    {%- endif %}
+  </div>
+</section>

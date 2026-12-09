@@ -1,0 +1,17 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">RS</span>Rafsun Sheikh</a>
+    <button class="btn btn-secondary menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/research/"{% if page.url == "/research/" %} aria-current="page"{% endif %}>Research</a>
+      <a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      <a href="/writing/"{% if page.url == "/writing/" %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/teaching/"{% if page.url == "/teaching/" %} aria-current="page"{% endif %}>Teaching</a>
+      <a href="/#industry">Industry</a>
+      <a href="/service/"{% if page.url == "/service/" %} aria-current="page"{% endif %}>Service</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#links">Find me online</a>
+  </div>
+</header>

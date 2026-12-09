@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-21/
 title: "Deep Web Research MCP"
 excerpt: "MCP server for local web research"
 collection: portfolio
 date: 2026-03-01
+short_title: "Deep Web Research MCP"
+kinds: [ai, tools]
+summary: "An MCP server that lets an AI assistant research the web from your own machine."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/deep-web-research-mcp"
 ---
 
 **Timeline:** March 2026

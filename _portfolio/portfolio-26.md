@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-26/
 title: "Mapping Blockchain Research with Topic Modelling"
 excerpt: "Literature analysis with NLP"
 collection: portfolio
 date: 2025-08-01
+short_title: "Mapping blockchain research"
+kinds: [chain, data]
+summary: "Topic modelling to map research on blockchain."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/BT_in_IS_research_retionale_analysis"
 ---
 
 **Timeline:** August 2025

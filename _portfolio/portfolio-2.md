@@ -1,8 +1,13 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-2/
 title: "Revolutionized Network Architecture for the 10 Infantry Division"
 excerpt: "Network Architecture Redesign"
 collection: portfolio
 date: 2023-03-01
+short_title: "A new network for a division"
+kinds: [army]
+summary: "Redesigned the network of the 10 Infantry Division with optical fibre and microwave links."
 ---
 
 **Location:** Cox’s Bazar, Bangladesh

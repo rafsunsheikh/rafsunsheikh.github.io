@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-10/
 title: "Times Higher Education (THE) World University Ranking Application"
 excerpt: "THE-WUR Web-application"
 collection: portfolio
 date: 2023-09-01
+short_title: "THE World University Rankings app"
+kinds: [data]
+summary: "A web app for the Times Higher Education world rankings."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/THE_WUR"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

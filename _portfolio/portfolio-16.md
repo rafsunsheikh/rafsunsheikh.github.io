@@ -1,8 +1,18 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-16/
 title: "The Chronicle of Light: Interactive Islamic History"
 excerpt: "Interactive web application"
 collection: portfolio
 date: 2026-05-01
+short_title: "The Chronicle of Light"
+kinds: [tools]
+summary: "Islamic history through a timeline, a map of events and a network of people and places."
+links:
+  - label: "Live"
+    url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/The-Chronicle-of-Light"
 ---
 
 **Timeline:** May 2026 - Present

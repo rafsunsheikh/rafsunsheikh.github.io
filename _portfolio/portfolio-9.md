@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-9/
 title: "QS World University Ranking Application"
 excerpt: "QS-WUR Prediction"
 collection: portfolio
 date: 2023-08-01
+short_title: "QS World University Rankings app"
+kinds: [data]
+summary: "Predicts QS World University Rankings scores."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/QS_university_ranking"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

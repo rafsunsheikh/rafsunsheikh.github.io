@@ -1,8 +1,18 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-5/
 title: "ptmodels: An open-source Python Package"
 excerpt: "Open-source Package"
 collection: portfolio
 date: 2022-06-01
+short_title: "ptmodels"
+kinds: [ai, tools]
+summary: "A Python package for image classification with pre-trained models."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/ptmodels"
+  - label: "PyPI"
+    url: "https://pypi.org/project/ptmodels/"
 ---
 
 **Location:** Dhaka Cantonment, Dhaka, Bangladesh

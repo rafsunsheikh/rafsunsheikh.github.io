@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-27/
 title: "Anti Money Laundering Transaction Detection"
 excerpt: "Machine learning classification"
 collection: portfolio
 date: 2024-08-01
+short_title: "Anti money laundering detection"
+kinds: [ai]
+summary: "Machine learning that flags suspicious transactions."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/money_laundering"
 ---
 
 **Timeline:** August 2024 - September 2024

@@ -1,8 +1,16 @@
 ---
+redirect_from:
+  - /portfolio/portfolio-6/
 title: "Alumni Employability"
 excerpt: "ML Web Application"
 collection: portfolio
 date: 2023-02-01
+short_title: "Alumni Employability"
+kinds: [ai, data]
+summary: "A machine learning web app on graduate employability."
+links:
+  - label: "GitHub"
+    url: "https://github.com/rafsunsheikh/alumni_employability"
 ---
 
 **Location:** Ramu Cantonment, Cox's Bazar, Bangladesh

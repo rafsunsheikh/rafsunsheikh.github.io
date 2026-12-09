@@ -1,0 +1,78 @@
+---
+layout: wb
+title: "Writing: MD Rafsun Sheikh"
+description: "Articles by MD Rafsun Sheikh on AI and code, blockchain and stablecoins, and life and faith."
+permalink: /writing/
+redirect_from:
+  - /year-archive/
+  - /wordpress/blog-posts/
+---
+{%- comment -%}
+  Every post in _posts/, newest first, grouped by year. Each post sets topic (ai, chain or life), a one-line
+  summary and medium: true when it first appeared on Medium. A new post shows up here by itself.
+{%- endcomment -%}
+{%- assign topics = "ai:AI and code,chain:Blockchain,life:Life and faith" | split: "," -%}
+{%- assign posts = site.posts -%}
+{%- assign newest = posts.first.date | date: "%Y" -%}{%- assign oldest = posts.last.date | date: "%Y" -%}
+<section class="hero page-hero dots" id="top">
+  <div class="wrap page-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Writing</span></nav>
+      <h1 class="hero-title page-title"><span class="hl">Writing<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 6, 120 5, 196 11"/></svg></span></h1>
+      <p class="page-sub">{{ posts.size }} articles on AI and code, blockchain, and life and faith, from {{ oldest }} to {{ newest }}. Most first appeared on Medium and now live here too, each with its own link to share.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="/feed.xml">Follow new articles by RSS</a><a class="btn btn-secondary" href="https://medium.com/@rafsunsheikh116">Medium profile</a></div>
+    </div>
+    <div class="facts" aria-label="At a glance"><div class="face note fact" style="--r:-2.5deg" data-r="-2.5"><p class="note-big">{{ posts.size }}</p><p>articles</p></div><div class="face note fact note--teal" style="--r:1.8deg" data-r="1.8"><p class="note-big">5</p><p>part series</p></div><div class="face note fact note--rose" style="--r:-1.2deg" data-r="-1.2"><p class="note-big">3</p><p>topics</p></div></div>
+  </div>
+</section>
+<section class="block" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="block-head"><h2 id="start-h">Good places to start</h2><p>The stablecoin series reads best in order. The other two stand on their own.</p></div>
+    <div class="board dots board--flow" id="start-board" data-board style="--cols:3">
+<article class="item" id="feat-series"><div class="lift"><div class="face note note--teal stack" style="--r:-1.5deg" data-r="-1.5">
+<p class="note-tag">A five-part series</p>
+<h3 class="w-big">Dissection of an ERC-20 StableCoin</h3>
+<p>Reading a stablecoin smart contract that runs on Ethereum, one contract at a time.</p>
+<ol class="series"><li><a href="/posts/2024/07/blog-post-16/">Part One</a></li><li><a href="/posts/2024/07/blog-post-17/">Part Two</a></li><li><a href="/posts/2024/07/blog-post-18/">Part Three</a></li><li><a href="/posts/2024/07/blog-post-19/">Part Four</a></li><li><a href="/posts/2024/07/blog-post-20/">Part Five</a></li></ol>
+</div></div></article>
+<article class="item" id="feat-ai"><div class="lift"><div class="face note" style="--r:1.5deg" data-r="1.5">
+<p class="note-tag">AI and code</p>
+<h3 class="w-big"><a href="/posts/2024/07/blog-post-21/">Top 10 most cited AI papers of 2024</a></h3>
+<p>Artificial Intelligence (AI) is no longer just a futuristic concept – it’s a transformative force reshaping industries, solving complex problems, and…</p>
+</div></div></article>
+<article class="item" id="feat-dapp"><div class="lift"><div class="face note note--rose" style="--r:-1deg" data-r="-1">
+<p class="note-tag">Blockchain</p>
+<h3 class="w-big"><a href="/posts/2024/07/blog-post-22/">Build your first dApp in under 20 minutes</a></h3>
+<p>Today, we are going to build and deploy a decentralized application in under 20 minutes. If you are new to blockchain development like me, this…</p>
+</div></div></article>
+    </div>
+  </div>
+</section>
+<section class="block" id="all" aria-labelledby="all-h" data-filter data-noun="articles">
+  <div class="wrap">
+    <div class="block-head"><h2 id="all-h">Every article</h2><p>Newest first. Copy any link to share it.</p></div>
+    <div class="toolbar"><div class="filters" role="group" aria-label="Filter by topic"><button class="fchip" type="button" data-value="all" aria-pressed="true">All<span class="n">{{ posts.size }}</span></button>
+{%- for t in topics -%}{%- assign kv = t | split: ":" -%}{%- assign n = posts | where: "topic", kv[0] | size -%}
+<button class="fchip" type="button" data-value="{{ kv[0] }}" aria-pressed="false">{{ kv[1] }}<span class="n">{{ n }}</span></button>
+{%- endfor -%}
+</div><p class="count" aria-hidden="true"></p></div>
+    <div class="empty" hidden><p>No articles in that topic yet.</p><button class="btn btn-secondary" type="button" data-reset>Show everything again</button></div>
+{%- assign years = posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for y in years %}
+<div class="year" data-group>
+  <h2 class="year-h">{{ y.name }}</h2>
+  <div class="board dots board--list" id="year-{{ y.name }}" data-board>
+{%- for p in y.items -%}
+{%- assign t = p.topic | default: "life" -%}{%- assign tl = "" -%}
+{%- for x in topics -%}{%- assign kv = x | split: ":" -%}{%- if kv[0] == t -%}{%- assign tl = kv[1] -%}{%- endif -%}{%- endfor %}
+<article class="item" id="post-{{ p.slug }}" data-tags="{{ t }}"><div class="lift"><div class="face row" data-t="{{ t }}" style="--r:0deg" data-r="0">
+<p class="row-date"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></p>
+<div class="row-main"><span class="topic topic--{{ t }}">{{ tl }}</span><h3><a href="{{ p.url }}">{{ p.title | strip_html | escape }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncate: 150 | escape }}</p></div>
+<div class="row-side">{% if p.medium %}<span class="badge">First on Medium</span>{% endif %}<button class="mat" type="button" data-copy="{{ p.url }}">Copy link</button></div>
+</div></div></article>
+{%- endfor %}
+  </div>
+</div>
+{%- endfor %}
+  </div>
+</section>
