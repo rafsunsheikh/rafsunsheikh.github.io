@@ -132,7 +132,8 @@ p{margin:0}
 .band .band-note{position:absolute;right:-18px;top:-22px;width:160px;margin:0;padding:34px 18px 18px 22px;background:var(--yellow);color:var(--ink);border-radius:6px;transform:rotate(8deg);font:700 30px/1.05 var(--hand);max-width:none;box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
 
 /* footer */
-.foot{margin-top:96px;background:var(--ink);color:#fff;padding:64px 0 40px}
+.foot{position:relative;margin-top:96px;background:var(--ink);color:#fff;padding:144px 0 40px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:88px;background:url(/assets/wb/keffiyeh.svg) repeat-x 0 0/16px 88px}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 .foot h2{font-size:16px;font-weight:600;margin-bottom:10px}
 .foot ul{list-style:none;margin:0;padding:0}
@@ -140,7 +141,10 @@ p{margin:0}
 .foot li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .foot-name{font-size:28px;font-weight:500;letter-spacing:-.5px}
 .foot-name + p{margin-top:8px;color:#d6d8de;max-width:34ch}
-.foot-legal{margin-top:48px;padding-top:20px;border-top:1px solid #3a3a42;color:#c3c6cf;font-size:16px}
+.foot-legal{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid #3a3a42;color:#c3c6cf;font-size:16px}
+.foot-melon{flex:none;width:40px;height:auto;transform:rotate(-24deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.foot-legal:hover .foot-melon{transform:rotate(-12deg) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.foot-melon{transition:none}}
 
 /* stacked layout below desktop: nothing absolute, nothing off-screen */
 @media (max-width:1023px){
