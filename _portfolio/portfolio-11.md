@@ -9,6 +9,8 @@ short_title: "PDF chat with Mistral-7B"
 kinds: [ai]
 summary: "Ask questions of PDF documents with the Mistral-7B model."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/chat_with_multiple_docs/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/chat_with_multiple_docs"
 ---
