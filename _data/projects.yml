@@ -133,6 +133,36 @@ live:
     url: "https://rafsunsheikh.github.io/simple_candidates_dapps/"
     alt: "Simple Candidates dApp: the page headline 'Put a name on the chain'"
     text: "A first Ethereum dApp: a Solidity contract that stores a candidate's name, read and changed from a web page. Learning project."
+  - shot: data-scientists-handbook
+    title: "The Data Scientist's Handbook"
+    url: "https://rafsunsheikh.github.io/data-scientists-handbook/"
+    alt: "Title page of The Data Scientist's Handbook on an orange background, listing the five questions and their parts, with a Read it on GitHub button."
+    text: "An open reference built around five questions every data project asks, with 55 chapters and seven Jupyter notebooks for cleaning and visualising data in Python."
+  - shot: ncaa-analysis
+    title: "College sport in the papers"
+    url: "https://rafsunsheikh.github.io/ncaa_analysis/"
+    alt: "Project page first screen: the title College sport in the papers beside a word cloud of common headline words, with 149,649 articles noted."
+    text: "Topic models of about 150,000 US newspaper articles on NCAA college sport, 2002 to 2025: 25 topics, their top words, article counts and coherence scores."
+  - shot: chat-with-multiple-docs
+    title: "Chat with your PDFs"
+    url: "https://rafsunsheikh.github.io/chat_with_multiple_docs/"
+    alt: "Project page for Chat with your PDFs: large serif headline 'Chat with your PDFs' in white and bronze on near-black, with a short description and a 'See the code on GitHub' button."
+    text: "A small Streamlit app that answers questions about your PDF files with FAISS search and Mistral-7B, now with tests and a local mode that needs no token."
+  - shot: learning-llm
+    title: "Document chat with LlamaCPP"
+    url: "https://rafsunsheikh.github.io/learning_llm/"
+    alt: "Project page for Document chat with LlamaCPP: the headline 'Talk to a text file, offline' beside a screenshot of the app answering a question about an uploaded file."
+    text: "A small Streamlit app that answers questions about a text file with two tiny local models through llama.cpp. Shows a real run, wrong answers included."
+  - shot: money-laundering
+    title: "Which transfer is laundering?"
+    url: "https://rafsunsheikh.github.io/money_laundering/"
+    alt: "Project page with the headline \"Which transfer is laundering?\" around a sample synthetic transfer card for 834.61 EUR by ACH, marked as laundering, on a dark brown background."
+    text: "A Python notebook that compares nine kinds of model for flagging money laundering in IBM's synthetic bank transfers, rerun with real scores and a tree you can try."
+  - shot: bt-in-is
+    title: "Mapping blockchain research"
+    url: "https://rafsunsheikh.github.io/BT_in_IS_research_retionale_analysis/"
+    alt: "Project page for Mapping blockchain research, with a large serif headline on white, a short summary of the LDA topic modelling and a button to see the notebooks on GitHub."
+    text: "LDA topic modelling of 348 blockchain research papers with Gensim, finding themes like supply chains, healthcare data sharing, real estate and energy, with an interactive topic map."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"

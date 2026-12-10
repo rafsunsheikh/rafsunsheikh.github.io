@@ -9,6 +9,8 @@ short_title: "Mapping blockchain research"
 kinds: [chain, data]
 summary: "Topic modelling to map research on blockchain."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/BT_in_IS_research_retionale_analysis/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/BT_in_IS_research_retionale_analysis"
 ---

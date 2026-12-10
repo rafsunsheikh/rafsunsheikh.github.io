@@ -9,6 +9,8 @@ short_title: "The Data Scientist's Handbook"
 kinds: [data]
 summary: "An open reference with notebooks."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/data-scientists-handbook/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/data-scientists-handbook"
 ---

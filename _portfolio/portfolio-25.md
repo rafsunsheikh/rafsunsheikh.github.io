@@ -9,6 +9,8 @@ short_title: "NCAA news topic modelling"
 kinds: [data, ai]
 summary: "Topic modelling of news coverage of US college sport."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/ncaa_analysis/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/ncaa_analysis"
 ---

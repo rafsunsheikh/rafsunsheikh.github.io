@@ -9,6 +9,8 @@ short_title: "Document chat with LlamaCPP"
 kinds: [ai]
 summary: "Chat with your own documents, run locally with Streamlit and LlamaCPP."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/learning_llm/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/learning_llm"
 ---

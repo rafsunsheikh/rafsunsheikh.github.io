@@ -9,6 +9,8 @@ short_title: "Anti money laundering detection"
 kinds: [ai]
 summary: "Machine learning that flags suspicious transactions."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/money_laundering/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/money_laundering"
 ---
