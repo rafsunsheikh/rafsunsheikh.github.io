@@ -10,6 +10,8 @@ short_title: "Bangladesh 2026 Election"
 kinds: [data]
 summary: "A tabbed dashboard of location and sentiment insights from election coverage."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/bangladesh_election_pre_post_text_analysis/"
   - label: "Live"
     url: "https://rafsunsheikh.github.io/bangladesh_2026_election_visual_analysis.html"
 ---
