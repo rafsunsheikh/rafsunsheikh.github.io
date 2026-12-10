@@ -98,6 +98,16 @@ live:
     url: "https://rafsunsheikh.github.io/THE_WUR/"
     alt: "THE rankings dashboard: the project page with a screenshot of the Teaching page"
     text: "An eight-page Streamlit app for the Times Higher Education rankings. Set scores for 17 measures and see the overall score and an estimated rank. Independent learning project."
+  - shot: signaturefraud
+    title: "Signature Fraud Detection"
+    url: "https://rafsunsheikh.github.io/signatureFraud/"
+    alt: "Signature Fraud Detection: the project page with a screenshot of the cheque checking dashboard"
+    text: "A Django app that checks whether a cheque signature belongs to a known customer, using a VGG16 transfer learning model. Final year project, 2021 to 2022."
+  - shot: stop-vote-rigging
+    title: "Stop Vote Rigging"
+    url: "https://rafsunsheikh.github.io/stop_vote_rigging/"
+    alt: "Stop Vote Rigging: the project page with a screenshot of the result summary"
+    text: "Each polling booth's result sheet is stored on IPFS, signed off by the booth's agents and recorded on an Ethereum smart contract. Learning project."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
