@@ -9,6 +9,8 @@ short_title: "vizdesk: spreadsheet to clear charts"
 kinds: [tools, data]
 summary: "A terminal app that cleans a spreadsheet and draws clear charts from it."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/vizdesk/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/vizdesk"
   - label: "PyPI"

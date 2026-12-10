@@ -9,6 +9,8 @@ short_title: "QS Ranking Simulator"
 kinds: [data]
 summary: "What-if tools for QS university rankings."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/QS-Ranking-Apps/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/QS-Ranking-Apps"
 ---

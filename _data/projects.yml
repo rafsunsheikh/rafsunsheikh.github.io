@@ -73,6 +73,31 @@ live:
     url: "https://rafsunsheikh.github.io/job-keyword-finder/"
     alt: "Job keyword finder: a dashboard of what Australian cyber security job ads ask for, shown with sample data"
     text: "See which skills, tools and certifications Australian employers ask for in a field, from current job ads."
+  - shot: classcaption
+    title: "ClassCaption"
+    url: "https://rafsunsheikh.github.io/ClassCaption/"
+    alt: "ClassCaption: live English lecture captions translated into Chinese and Vietnamese on a phone"
+    text: "Live lecture captions for international students: your Mac transcribes your English, translates each sentence into Chinese and Vietnamese, and sends text and speech to phones offline."
+  - shot: audio-transcriber
+    title: "Audio Transcriber"
+    url: "https://rafsunsheikh.github.io/audio-transcriber/"
+    alt: "Audio Transcriber: a page in the browser that turns a recording into a transcript on your Mac"
+    text: "Drop a recording into a page on your own Mac and get a transcript, an optional English translation and subtitle files. Runs offline with Whisper large-v3; no cloud, no keys."
+  - shot: vizdesk
+    title: "vizdesk"
+    url: "https://rafsunsheikh.github.io/vizdesk/"
+    alt: "vizdesk: a terminal app suggesting charts for a CSV file"
+    text: "A terminal app that reads CSV and Excel files, suggests cleaning and the charts worth drawing, explains why, and saves PNG figures with alt text. No LLM, works offline."
+  - shot: qs-ranking
+    title: "QS Ranking Apps"
+    url: "https://rafsunsheikh.github.io/QS-Ranking-Apps/"
+    alt: "QS Ranking Apps: the project page with a screenshot of the ranking dashboard"
+    text: "Three Streamlit apps for the QS World, Employability and Sustainability rankings. Move indicator scores and a random forest model estimates the rank. Independent learning project."
+  - shot: the-ranking
+    title: "THE rankings dashboard"
+    url: "https://rafsunsheikh.github.io/THE_WUR/"
+    alt: "THE rankings dashboard: the project page with a screenshot of the Teaching page"
+    text: "An eight-page Streamlit app for the Times Higher Education rankings. Set scores for 17 measures and see the overall score and an estimated rank. Independent learning project."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
