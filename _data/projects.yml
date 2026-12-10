@@ -53,6 +53,21 @@ live:
     url: "https://rafsunsheikh.github.io/maverick_books/"
     alt: "Maverick Books: an ebook reader with a PDF to EPUB converter"
     text: "An open source ebook reader that turns scanned PDFs, in English or Bengali, into EPUB books. Free for Mac."
+  - shot: kerbside
+    title: "Kerbside"
+    url: "https://rafsunsheikh.github.io/kerbside/"
+    alt: "Kerbside: a map of Newcastle with kerbs coloured by whether a two hour stay fits"
+    text: "Find kerbside parking in Newcastle or Sydney that fits how long you need to stay. Free and open source."
+  - shot: watchman
+    title: "watchman"
+    url: "https://rafsunsheikh.github.io/watchman/"
+    alt: "watchman: its project page beside the real watchman screen with a short research report and its sources"
+    text: "A research helper on your own computer. Give it a goal and watch it search, read and report with sources."
+  - shot: job-keyword-finder
+    title: "Job keyword finder"
+    url: "https://rafsunsheikh.github.io/job-keyword-finder/"
+    alt: "Job keyword finder: a dashboard of what Australian cyber security job ads ask for, shown with sample data"
+    text: "See which skills, tools and certifications Australian employers ask for in a field, from current job ads."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
