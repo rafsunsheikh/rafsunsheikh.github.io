@@ -18,6 +18,11 @@ kinds:
     tint: "note--paper"
 # Live now: screenshots live in /images/shots/<shot>.jpg
 live:
+  - shot: personal-manager
+    title: "Personal Manager"
+    url: "https://rafsunsheikh.github.io/personal-manager-site/"
+    alt: "Personal Manager: a Today page with a morning brief, shown with made-up people"
+    text: "One inbox on your Mac for email and chats. The AI sorts and drafts replies, and never sends. Closed source; a full tour of every screen."
   - shot: straya
     title: "Straya"
     url: "https://rafsunsheikh.github.io/straya/"
