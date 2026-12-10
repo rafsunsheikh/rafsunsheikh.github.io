@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mBridge multi-CBDC lab | Rafsun Sheikh</title>
+<meta name="description" content="A working proof of concept of the BIS Project mBridge platform. Five central banks and five commercial banks issue digital currency, pay across borders and swap currencies on a Hyperledger Besu ledger.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Noto Sans";src:url("assets/fonts/noto-sans-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat";src:url("assets/fonts/caveat-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+/* Tokens copied from rafsunsheikh.github.io assets/wb/wb.css so this page reads as part of the site. */
+:root{
+  --ink:#1c1c1e;--charcoal:#2c2c34;--slate:#555a6a;--hair:#e0e2e8;--surface:#f7f8fa;
+  --yellow:#ffd02f;--yellow-deep:#fcb900;--yellow-light:#fff4c4;--blue:#4262ff;
+  --coral-light:#ffc6c6;--rose:#ffd8f4;--teal-light:#c3faf5;--orange-light:#ffe6cd;--moss:#187574;
+  --dot:#c9ccd6;--pad:clamp(16px,4vw,48px);--max:1240px;
+  --sans:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--hand:"Caveat","Noto Sans",cursive;
+  --lift:rgba(5,0,56,.08) 0 12px 32px -4px;
+  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;
+  background-color:#fff;background-image:radial-gradient(circle at 1.5px 1.5px,var(--dot) 1.3px,transparent 1.6px);background-size:24px 24px}
+::selection{background:var(--yellow);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* buttons: pill, always */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 24px;border-radius:999px;font:500 16px/1.3 var(--sans);text-decoration:none;white-space:nowrap;border:1.5px solid transparent;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--charcoal)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn-secondary:hover{background:var(--surface)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--yellow-light)}
+
+/* header */
+.head{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--hair)}
+.head-in{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;min-height:44px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--yellow);font-size:15px;font-weight:600;transform:rotate(-4deg)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px}
+.nav a:hover{background:var(--surface)}
+@media (max-width:1000px){.nav{display:none}.head-cta{margin-left:auto}}
+@media (max-width:400px){.brand-name{display:none}}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero h1{position:relative;isolation:isolate;font-size:clamp(42px,5.6vw,76px);line-height:1.04;letter-spacing:-.03em}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:-4%;bottom:.02em;width:108%;height:.34em;overflow:visible;z-index:-1}
+.hero h1 .hl path{fill:none;stroke:var(--yellow);stroke-width:14;stroke-linecap:round}
+.hero-sub{margin-top:32px;font-size:clamp(18px,1.45vw,20px);line-height:1.5;max-width:40ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:16px;color:var(--charcoal);list-style:none;padding:0}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--moss)}
+
+/* pinned screenshot cards */
+.card{position:relative;margin:0;padding:10px 10px 14px;border-radius:16px;background:#fff;border:1px solid var(--hair);box-shadow:var(--lift)}
+.pin{position:absolute;left:50%;top:-9px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--yellow-deep);box-shadow:0 3px 5px rgba(5,0,56,.3);z-index:2}
+.card img{width:100%;border-radius:10px;background:#111827}
+.card figcaption{font:700 24px/1.15 var(--hand);padding:12px 6px 0}
+.tilt-l{transform:rotate(-1.2deg)}.tilt-r{transform:rotate(1deg)}
+
+/* sections */
+.sec{padding:120px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:18ch}
+.sec-head p{font-size:18px;max-width:46ch}
+
+/* sticky notes */
+.note{position:relative;padding:30px 24px 24px;border-radius:6px;background:var(--yellow);box-shadow:0 1px 1px rgba(5,0,56,.06),0 14px 26px -12px rgba(5,0,56,.32)}
+.note::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:24px;margin-left:-42px;background:rgba(255,255,255,.62);border:1px solid rgba(28,28,30,.06);transform:rotate(-2deg)}
+.note--teal{background:var(--teal-light)}.note--rose{background:var(--rose)}.note--orange{background:var(--orange-light)}
+.note--cream{background:var(--yellow-light)}
+.note h3{font-size:20px;line-height:1.3;margin-bottom:10px}
+.note p{font-size:16px}
+.hand{font:700 30px/1.05 var(--hand)}
+
+/* the network: five countries, each a central bank note over a commercial bank card */
+.net{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 24px;margin:0;padding:0;list-style:none}
+.net > li{display:flex;flex-direction:column;gap:18px}
+.net .note{padding:28px 18px 18px;flex:1}
+.net > li:nth-child(odd) .note{transform:rotate(-1.2deg)}
+.net > li:nth-child(even) .note{transform:rotate(1deg)}
+.cc{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.04em;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.7)}
+.net .hand{margin:10px 0 4px;font-size:34px}
+.net .cb{font-weight:600;font-size:16px;line-height:1.3}
+.net .val{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--charcoal)}
+.net .val::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--moss)}
+.bank{padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--hair);font-size:15px}
+.bank b{display:block;font-weight:600;font-size:16px}
+.net-foot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;margin-top:56px;align-items:start}
+.net-foot > p{font-size:17px;max-width:62ch}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.roles li{padding:6px 12px;border-radius:999px;border:1px solid var(--hair);background:#fff;font-size:14px}
+
+/* the live board: pick a transaction type */
+.picker{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:start}
+.picker-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:500 17px/1.3 var(--sans);text-align:left;cursor:pointer;transition:background-color .18s ease,transform .18s ease}
+.pick:hover{background:var(--yellow-light)}
+.pick[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pick small{font-size:14px;font-weight:500;opacity:.85}
+.panel{padding:34px 32px 28px}
+.panel + .panel{margin-top:32px}
+.js .panel + .panel{margin-top:0}
+.js .panel[hidden]{display:none}
+.panel h3{font-size:24px;line-height:1.25;margin-bottom:16px}
+.panel dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 18px;font-size:16px}
+.panel dt{font-weight:600}
+.panel dd{margin:0}
+.said{font:700 26px/1.15 var(--hand);margin-top:6px}
+.saw{margin-top:8px;padding:12px 14px;border-radius:8px;background:var(--ink);color:#f3f4f6;font:14px/1.5 var(--code);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* proof: real output */
+.proof{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.term{margin:0;border-radius:16px;background:var(--ink);color:#f3f4f6;box-shadow:var(--lift);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--charcoal);color:#d6d8de;font-size:15px}
+.term-bar i{width:12px;height:12px;border-radius:50%;background:#555a6a}
+.term pre{margin:0;padding:18px 20px 22px;font:14px/1.55 var(--code);overflow-x:auto;white-space:pre;tab-size:2}
+.term pre b{color:var(--yellow);font-weight:600}
+.term figcaption{padding:0 20px 18px;color:#d6d8de;font-size:15px}
+.shots{display:flex;flex-direction:column;gap:44px;padding-top:12px}
+
+/* architecture: three tiers joined by drawn arrows */
+.arch{display:flex;flex-direction:column;margin:0}
+.tier{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:22px 26px;border-radius:16px;background:#fff;border:1px solid var(--hair);box-shadow:var(--lift)}
+.tier-name{font:700 30px/1.05 var(--hand)}
+.tier-name small{display:block;font:400 15px/1.4 var(--sans);color:var(--charcoal);margin-top:6px}
+.boxes{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.boxes li{flex:1 1 200px;padding:12px 16px;border-radius:10px;font-size:15px;line-height:1.35;background:var(--surface);border:1px solid var(--hair)}
+.boxes li b{display:block;font-size:16px;font-weight:600}
+.boxes .y{background:var(--yellow-light);border-color:#f3e3a0}
+.boxes .t{background:var(--teal-light);border-color:#a7e9e3}
+.boxes .o{background:var(--orange-light);border-color:#f3d2ae}
+.boxes .r{background:var(--rose);border-color:#f2c2e4}
+.down{display:flex;justify-content:center;height:56px}
+.down svg{width:40px;height:56px;overflow:visible}
+.down path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.arch-cap{margin-top:20px;font:700 26px/1.2 var(--hand);text-align:center}
+
+/* limits */
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin:0;padding:0;list-style:none}
+.limits li{padding:20px 24px;border-radius:12px;background:#fff;border:1px solid var(--hair)}
+.limits strong{display:block;font-size:18px;margin-bottom:4px}
+
+/* credits */
+.credits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px}
+.credits ul{margin:0;padding:0 0 0 20px}
+.credits li{margin-bottom:10px;line-height:1.9}
+.credits li a{padding:8px 0}
+.credits h3{font-size:20px;margin-bottom:12px}
+
+/* closing band */
+.band{position:relative;margin-top:120px;background:var(--ink);color:#fff;border-radius:32px;padding:64px clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center}
+.band h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.02em}
+.band p{margin-top:14px;font-size:18px;max-width:46ch}
+.band-note{position:absolute;right:-14px;top:-26px;width:170px;padding:30px 18px 16px 20px;background:var(--yellow);color:var(--ink);border-radius:6px;transform:rotate(7deg);font:700 28px/1.05 var(--hand);box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
+.foot{padding:40px 0 48px;font-size:15px;color:var(--charcoal)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+/* a small settle when a panel is chosen */
+@media (prefers-reduced-motion:no-preference){
+  .panel:not([hidden]){animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{opacity:.2;transform:translateY(8px) rotate(-.6deg)}to{opacity:1;transform:none}}
+}
+
+@media (max-width:1100px){
+  .net{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .hero-grid,.picker,.proof,.credits,.net-foot{grid-template-columns:minmax(0,1fr)}
+  .tier{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding-top:36px}
+  .sec{padding-top:88px}
+  .net{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 16px}
+  .net .note{padding:26px 14px 16px}
+  .net .cb{font-size:15px}
+  .bank{padding:12px}
+  .limits{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:30px 20px 22px}
+  .panel dl{grid-template-columns:minmax(0,1fr);gap:2px 0}
+  .panel dd{margin-bottom:8px}
+  .tier{padding:20px 18px}
+  .band{grid-template-columns:minmax(0,1fr);border-radius:24px;margin-top:88px}
+  .band-note{display:none}
+  .hero h1 .hl{white-space:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="https://rafsunsheikh.github.io/"><span class="brand-mark" aria-hidden="true">RS</span><span class="brand-name">Rafsun Sheikh</span></a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#network">The network</a>
+      <a href="#try">Try a payment</a>
+      <a href="#run">A real run</a>
+      <a href="#how">How it is built</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <a class="btn btn-secondary head-cta" href="https://rafsunsheikh.github.io/projects/">All projects</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>mBridge, running on <span class="hl">one laptop<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 6, 120 5, 197 10"/></svg></span></h1>
+        <p class="hero-sub">A working model of the BIS Project mBridge payment platform. Five central banks and five commercial banks issue digital currency, pay each other across borders and swap currencies on a real Hyperledger Besu ledger, all on one machine.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#try">Try a payment</a>
+          <a class="btn btn-secondary" href="#run">See a real run</a>
+        </div>
+        <ul class="hero-facts" aria-label="What runs">
+          <li>25 containers</li>
+          <li>5 QBFT validators</li>
+          <li>5 digital currencies</li>
+        </ul>
+      </div>
+      <figure class="card tilt-r">
+        <span class="pin" aria-hidden="true"></span>
+        <img src="assets/dashboard-network.png" width="1440" height="790" alt="The mBridge dashboard, signed in as the Bangladesh Bank admin. Six central bank cards (Bangladesh Bank BDDT, Central Bank of Sri Lanka eLKR, People's Bank of China eCNY, Central Bank of the UAE eAED, Bank of Thailand eTHB and the newly joined Nepal Rastra Bank) sit above a holdings table: Sonali Bank holds 4,500 BDDT and 600 eLKR, Bank of Ceylon 500 BDDT and 2,400 eLKR, ICBC 4,000 eCNY.">
+        <figcaption>The dashboard, right after the demo ran</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="network" aria-labelledby="net-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="net-h">Ten banks, five currencies</h2>
+        <p>Each country has a central bank that issues its own digital currency and runs a validator, and a commercial bank that holds and pays with it.</p>
+      </div>
+      <ul class="net">
+        <li>
+          <div class="note"><span class="cc">BD</span><p class="hand">BDDT</p><p class="cb">Bangladesh Bank</p><p class="val">Validator</p></div>
+          <div class="bank"><b>Sonali Bank</b>Commercial bank</div>
+        </li>
+        <li>
+          <div class="note note--teal"><span class="cc">LK</span><p class="hand">eLKR</p><p class="cb">Central Bank of Sri Lanka</p><p class="val">Validator</p></div>
+          <div class="bank"><b>Bank of Ceylon</b>Commercial bank</div>
+        </li>
+        <li>
+          <div class="note note--orange"><span class="cc">CN</span><p class="hand">eCNY</p><p class="cb">People's Bank of China</p><p class="val">Validator</p></div>
+          <div class="bank"><b>ICBC</b>Commercial bank</div>
+        </li>
+        <li>
+          <div class="note note--rose"><span class="cc">AE</span><p class="hand">eAED</p><p class="cb">Central Bank of the UAE</p><p class="val">Validator</p></div>
+          <div class="bank"><b>First Abu Dhabi Bank</b>Commercial bank</div>
+        </li>
+        <li>
+          <div class="note note--cream"><span class="cc">TH</span><p class="hand">eTHB</p><p class="cb">Bank of Thailand</p><p class="val">Validator</p></div>
+          <div class="bank"><b>Bangkok Bank</b>Commercial bank</div>
+        </li>
+      </ul>
+      <div class="net-foot">
+        <p>Every bank signs its own transactions with its own key, and people sign in to the dashboard with a role that limits what they can do. A central bank issuer can issue its own currency; a commercial bank payments user can pay but cannot issue. A platform admin brings new members in, as Nepal Rastra Bank does in the demo below.</p>
+        <div>
+          <p class="hand">The ten roles</p>
+          <ul class="roles" aria-label="Sign-in roles">
+            <li>central bank admin</li><li>issuer</li><li>supervisor</li><li>KYC (reserved)</li>
+            <li>bank admin</li><li>payments</li><li>treasury</li><li>compliance</li>
+            <li>platform admin</li><li>auditor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="try-h">Pick a transaction type</h2>
+        <p>Choose one to see who does it, what rule the ledger enforces, and what the lab printed when it ran.</p>
+      </div>
+      <div class="picker">
+        <ul class="picker-list" aria-label="mBridge transaction types">
+          <li><button class="pick" type="button" data-panel="p-issue" aria-controls="p-issue">Issuance <small>API-1.1</small></button></li>
+          <li><button class="pick" type="button" data-panel="p-pay" aria-controls="p-pay">Cross-border payment <small>API-5.1</small></button></li>
+          <li><button class="pick" type="button" data-panel="p-pvp" aria-controls="p-pvp">Currency swap (PvP) <small>API-6.1</small></button></li>
+          <li><button class="pick" type="button" data-panel="p-priv" aria-controls="p-priv">Who sees what <small>Privacy</small></button></li>
+          <li><button class="pick" type="button" data-panel="p-join" aria-controls="p-join">A new country joins <small>API-7.1, 7.2</small></button></li>
+        </ul>
+        <div class="panels" aria-live="polite">
+          <article class="note panel" id="p-issue">
+            <h3>Central banks issue digital currency</h3>
+            <dl>
+              <dt>Who acts</dt><dd>A central bank issuer</dd>
+              <dt>Rule</dt><dd>Only a central bank can issue its own currency, and only to a licensed commercial bank. It can also cap how much one bank may hold.</dd>
+              <dt>Proof</dt><dd>When the lab's tests tried to issue from an account without the central bank role, the ledger refused it.</dd>
+            </dl>
+            <p class="said">What the lab printed</p>
+            <p class="saw">Bangladesh Bank -&gt; 5000 BDDT to Sonali   tx 0x14c5f388b7c1
+Sri Lanka CB -&gt; 3000 eLKR to Ceylon   tx 0x4d8bbaebce04
+PBoC -&gt; 4000 eCNY to ICBC   tx 0x82016c9d60a6</p>
+          </article>
+          <article class="note note--teal panel" id="p-pay">
+            <h3>Sonali Bank pays Bank of Ceylon in digital taka</h3>
+            <dl>
+              <dt>Who acts</dt><dd>A commercial bank payments user</dd>
+              <dt>Rule</dt><dd>A compliance check runs before the payment, and the hash of an ISO 20022 payment message is stored with it on the ledger.</dd>
+              <dt>Result</dt><dd>Settled in one ledger transaction, with no correspondent bank in between.</dd>
+            </dl>
+            <p class="said">What the lab printed</p>
+            <p class="saw">Sonali paid 300 BDDT to Ceylon   iso 0x781b7349fd63   compliance CMP-PASS-25041a699b59</p>
+          </article>
+          <article class="note note--orange panel" id="p-pvp">
+            <h3>Taka for rupees, both legs or neither</h3>
+            <dl>
+              <dt>Who acts</dt><dd>Two commercial banks, one on each side of the swap</dd>
+              <dt>Rule</dt><dd>The first bank's money is locked in escrow. The second bank's payment releases it in the same transaction, so both sides settle together or not at all.</dd>
+              <dt>Proof</dt><dd>When the lab's tests ran the swap without enough rupees, the whole swap was refused for insufficient balance.</dd>
+            </dl>
+            <p class="said">What the lab printed</p>
+            <p class="saw">Sonali initiated PvP #1: sell 200 BDDT for 600 eLKR (leg 1 escrowed)
+Ceylon executed #1: paid 600.0 eLKR received 200.0 BDDT (atomic)</p>
+          </article>
+          <article class="note note--cream panel" id="p-priv">
+            <h3>Each bank sees only its own business</h3>
+            <dl>
+              <dt>Who acts</dt><dd>The ledger gateway, for every reader</dd>
+              <dt>Rule</dt><dd>The transaction feed is filtered by who is signed in. The viewer comes from the signed login token, so one bank cannot ask to see another bank's view.</dd>
+              <dt>Result</dt><dd>Bangladesh Bank was part of three transactions and sees three. China's central bank was part of one and sees one.</dd>
+            </dl>
+            <p class="said">What the lab printed</p>
+            <p class="saw">Bangladesh Bank sees 3 transactions
+PBoC sees 1 transactions</p>
+          </article>
+          <article class="note note--rose panel" id="p-join">
+            <h3>Nepal joins, from sandbox to production</h3>
+            <dl>
+              <dt>Who acts</dt><dd>The platform admin</dd>
+              <dt>Rule</dt><dd>A new central bank applies, gets its own currency on the sandbox chain, must pass an acceptance test, and only then is promoted to the production chain.</dd>
+              <dt>Result</dt><dd>Nepal Rastra Bank appears on the dashboard as the sixth central bank.</dd>
+            </dl>
+            <p class="said">What the lab printed</p>
+            <p class="saw">1) applied      -&gt; stage APPLIED
+2) sandbox      -&gt; stage SANDBOX_APPROVED | eNPR at 0x8f86403A4DE0
+3) acceptance   -&gt; passed True
+4) production   -&gt; stage PRODUCTION</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="run" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="proof-h">A real run, start to finish</h2>
+        <p>Everything here came from one run on a Mac with Docker Desktop on 10 December 2026: the start-up check, then the demo, then the dashboard.</p>
+      </div>
+      <div class="proof">
+        <figure class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>Start-up check, then the demo</span></div>
+<pre><b>==&gt; 5. Deployment summary</b>
+  env SANDBOX | chainId 1337 | central banks 5 | participants 10
+  currencies BDDT, eLKR, eCNY, eAED, eTHB
+  QBFT validators 5 | nodes up 6/6
+mBridge POC is up and verified.
+
+<b>== 2. Issuance ==</b>
+  Bangladesh Bank -&gt; 5000 BDDT to Sonali   tx 0x14c5f388b7c1
+<b>== 3. Cross-border payment ==</b>
+  Sonali paid 300 BDDT to Ceylon
+<b>== 4. Atomic FX PvP ==</b>
+  Ceylon executed #1: paid 600.0 eLKR received 200.0 BDDT (atomic)
+<b>== 5. Holdings after settlement ==</b>
+  bd-sonali  BDDT 4500.0  eLKR 600.0
+  lk-ceylon  BDDT  500.0  eLKR 2400.0
+  cn-icbc    eCNY 4000.0
+<b>== 7. A NEW COUNTRY joins ==</b>
+  4) production   -&gt; stage PRODUCTION</pre>
+          <figcaption>Shortened output. Sonali's 4,500 taka is 5,000 issued, less 300 paid and 200 swapped.</figcaption>
+        </figure>
+        <div class="shots">
+          <figure class="card tilt-l">
+            <span class="pin" aria-hidden="true"></span>
+            <img src="assets/dashboard-validators.png" width="1440" height="530" loading="lazy" alt="The Validators tab: five validator nodes (bd-cb, lk-cb, cn-cb, ae-cb, th-cb) and one full node, all up, all at block 233 with 5 peers each.">
+            <figcaption>Five validators and a full node, all on block 233</figcaption>
+          </figure>
+          <figure class="card tilt-r">
+            <span class="pin" aria-hidden="true"></span>
+            <img src="assets/dashboard-transactions.png" width="1440" height="340" loading="lazy" alt="The Transactions tab for the Bangladesh Bank admin: a PvP of 200 BDDT, a payment of 300 BDDT and an issuance of 5,000 BDDT. Only transactions this bank is part of are listed.">
+            <figcaption>Bangladesh Bank sees only its own three transactions</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h">How it is built</h2>
+        <p>The real mBridge ledger is a private, permissioned EVM chain with BFT consensus. Hyperledger Besu with QBFT consensus fits that description, so the lab runs on an open, equivalent stack.</p>
+      </div>
+      <figure class="arch">
+        <div class="tier">
+          <p class="tier-name">In the browser<small>what a banker uses</small></p>
+          <ul class="boxes">
+            <li class="y"><b>Dashboard</b>Network, Transact, Supervision, Transactions, Validators and Explorer tabs, with what you see set by your role</li>
+          </ul>
+        </div>
+        <div class="down" aria-hidden="true"><svg viewBox="0 0 40 56"><path d="M20 4 C 14 18, 26 34, 20 50"/><path d="M12 42 L20 51 L28 42"/></svg></div>
+        <div class="tier">
+          <p class="tier-name">Services<small>one per institution, each with its own key</small></p>
+          <ul class="boxes">
+            <li class="t"><b>Sign-in service</b>Login tokens and the ten roles</li>
+            <li class="o"><b>5 central bank nodes</b>Issue, redeem, license banks, set holding caps</li>
+            <li class="o"><b>5 commercial bank connectors</b>Pay across borders and swap currencies</li>
+            <li class="r"><b>Onboarding service</b>New members, sandbox to production</li>
+            <li class="t"><b>2 ledger gateways</b>Read each chain, filter by viewer</li>
+            <li><b>Load tester</b>Stress runs</li>
+          </ul>
+        </div>
+        <div class="down" aria-hidden="true"><svg viewBox="0 0 40 56"><path d="M20 4 C 26 18, 14 34, 20 50"/><path d="M12 42 L20 51 L28 42"/></svg></div>
+        <div class="tier">
+          <p class="tier-name">Ledgers<small>Hyperledger Besu, QBFT</small></p>
+          <ul class="boxes">
+            <li class="y"><b>Sandbox chain</b>5 validators, one per central bank, plus a full node</li>
+            <li class="y"><b>Production chain</b>1 validator, for members that passed acceptance</li>
+            <li><b>Smart contracts</b>One currency contract per CBDC, a member registry and the swap escrow, on both chains</li>
+            <li><b>Block explorers</b>One per chain</li>
+          </ul>
+        </div>
+        <figcaption class="arch-cap">25 containers in all, started together on one computer</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="limits" aria-labelledby="limits-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="limits-h">Limits and status</h2>
+        <p>A research proof of concept for people studying how a multi-CBDC platform could work. It is not a payment system and not a product for banks.</p>
+      </div>
+      <ul class="limits">
+        <li><strong>Test keys only</strong>All bank and validator keys come from a public test phrase. Nothing of value should ever be sent to these addresses.</li>
+        <li><strong>Not audited</strong>The contracts have a small test suite (7 tests, all passing) and no security audit.</li>
+        <li><strong>One machine</strong>Every node runs in Docker on one computer, so it shows the design, not real network conditions between countries.</li>
+        <li><strong>Simple production chain</strong>Production has one validator to save memory, so it shows the onboarding path, not production fault tolerance.</li>
+        <li><strong>Not the real mBridge</strong>It follows the public BIS report. It is not connected to, or endorsed by, the BIS or any central bank, and the bank names are only labels.</li>
+        <li><strong>Private code</strong>The source code is not public. This page is the showcase.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="credits-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="credits-h">Credits and licence</h2>
+      </div>
+      <div class="credits">
+        <div>
+          <h3>Built on</h3>
+          <ul>
+            <li>The design follows <a href="https://www.bis.org/publ/othp59.htm">Project mBridge: connecting economies through CBDC</a>, BIS Innovation Hub, October 2022.</li>
+            <li><a href="https://besu.hyperledger.org/">Hyperledger Besu</a> for the ledger, <a href="https://www.openzeppelin.com/contracts">OpenZeppelin Contracts</a> for the token and access rules, <a href="https://hardhat.org/">Hardhat</a> for building and testing, and <a href="https://nestjs.com/">NestJS</a> for the services.</li>
+            <li>The block explorer is the Alethio Ethereum Lite Explorer.</li>
+            <li>Fonts: Noto Sans and Caveat, under the SIL Open Font License, served from this site.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Licence</h3>
+          <p>The code is private. All rights reserved.</p>
+          <h3 style="margin-top:28px">Author</h3>
+          <p>Built by Rafsun Sheikh, a PhD researcher in AI, blockchain and FinTech. It began as a Bangladesh digital taka experiment on Besu, which is why Bangladesh Bank leads the network here.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div>
+          <h2>See more of his work</h2>
+          <p>Other projects in AI, blockchain and FinTech are on the main site, pinned to the same whiteboard.</p>
+        </div>
+        <div><a class="btn btn-light" href="https://rafsunsheikh.github.io/projects/">Back to all projects</a></div>
+        <p class="band-note" aria-hidden="true">try the PvP swap</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Rafsun Sheikh. <a href="https://rafsunsheikh.github.io/">rafsunsheikh.github.io</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var picks=[].slice.call(document.querySelectorAll(".pick"));
+  var panels=[].slice.call(document.querySelectorAll(".panel"));
+  function show(id){
+    picks.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.panel===id))});
+    panels.forEach(function(p){p.hidden=p.id!==id});
+  }
+  picks.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel)})});
+  show("p-pvp");
+})();
+</script>
+</body>
+</html>
