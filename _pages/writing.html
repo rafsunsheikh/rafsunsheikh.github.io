@@ -9,7 +9,7 @@ redirect_from:
 ---
 {%- comment -%}
   Every post in _posts/, newest first, grouped by year. Each post sets topic (ai, chain or life), a one-line
-  summary and medium: true when it first appeared on Medium. A new post shows up here by itself.
+  summary and medium: true or linkedin: true when it first appeared there. A new post shows up here by itself.
 {%- endcomment -%}
 {%- assign topics = "ai:AI and code,chain:Blockchain,life:Life and faith" | split: "," -%}
 {%- assign posts = site.posts -%}
@@ -68,7 +68,7 @@ redirect_from:
 <article class="item" id="post-{{ p.slug }}" data-tags="{{ t }}"><div class="lift"><div class="face row" data-t="{{ t }}" style="--r:0deg" data-r="0">
 <p class="row-date"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></p>
 <div class="row-main"><span class="topic topic--{{ t }}">{{ tl }}</span><h3><a href="{{ p.url }}">{{ p.title | strip_html | escape }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncate: 150 | escape }}</p></div>
-<div class="row-side">{% if p.medium %}<span class="badge">First on Medium</span>{% endif %}<button class="mat" type="button" data-copy="{{ p.url }}">Copy link</button></div>
+<div class="row-side">{% if p.medium %}<span class="badge">First on Medium</span>{% endif %}{% if p.linkedin %}<span class="badge">First on LinkedIn</span>{% endif %}<button class="mat" type="button" data-copy="{{ p.url }}">Copy link</button></div>
 </div></div></article>
 {%- endfor %}
   </div>

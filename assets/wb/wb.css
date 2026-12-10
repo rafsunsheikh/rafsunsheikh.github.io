@@ -466,6 +466,11 @@ button.mat{font-family:var(--sans)}
 .next-dir{font:700 20px/1 var(--hand);color:var(--charcoal)}
 .next-t{font-weight:500;line-height:1.35}
 ::selection{background:var(--yellow);color:var(--ink)}
+.status--acc{background:var(--yellow);color:var(--ink)}
+.role-unit{margin-top:2px;font-weight:600;font-size:16px}
+.check.cols-2{columns:2;column-gap:24px}
+.check.cols-2 li{break-inside:avoid}
+@media (max-width:639px){.check.cols-2{columns:1}}
 @media (max-width:1023px){
   .sheet-grid{grid-template-columns:1fr;gap:28px}
   .sheet-side{position:static}
