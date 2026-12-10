@@ -163,6 +163,31 @@ live:
     url: "https://rafsunsheikh.github.io/BT_in_IS_research_retionale_analysis/"
     alt: "Project page for Mapping blockchain research, with a large serif headline on white, a short summary of the LDA topic modelling and a button to see the notebooks on GitHub."
     text: "LDA topic modelling of 348 blockchain research papers with Gensim, finding themes like supply chains, healthcare data sharing, real estate and energy, with an interactive topic map."
+  - shot: opengl
+    title: "Sangsad Bhaban in OpenGL"
+    url: "https://rafsunsheikh.github.io/openGL_project/"
+    alt: "Project page showing the title Sangsad Bhaban in OpenGL next to a flat, colourful OpenGL drawing of the parliament building with a Bangladesh flag, brick steps and clouds."
+    text: "Louis Kahn's Parliament of Bangladesh drawn in C++ with OpenGL and GLUT for a 2021 graphics lab, with drifting clouds and a day and night switch."
+  - shot: nnfs
+    title: "A neural network from scratch"
+    url: "https://rafsunsheikh.github.io/neural_network_from_scratch/"
+    alt: "Project page titled A neural network from scratch, with a short description of the book study code, a GitHub button, and a dark panel where you can change a neuron's inputs and see its output of 4.8."
+    text: "My chapter by chapter Python code for Neural Networks from Scratch, from one neuron to backpropagation, fixed so every script runs, with tests and real outputs."
+  - shot: qa-transformer
+    title: "Q&A transformer"
+    url: "https://rafsunsheikh.github.io/qa_transformer_model/"
+    alt: "Project page for Q&A transformer: a large dark name band above a screenshot of the PyTorch model code, with figures for 50.2M parameters, 3.09 training loss and 7.9% test accuracy."
+    text: "A question answering transformer built from scratch in PyTorch to learn how attention works, rerun in 2026 with real, honestly reported results."
+  - shot: llama-cpp
+    title: "Chat with PDFs on a laptop"
+    url: "https://rafsunsheikh.github.io/llama_cpp/"
+    alt: "Project page with the heading CHAT WITH PDFS ON A LAPTOP beside a replay panel where Flan-T5 names the journal that published a sample paper."
+    text: "A 2024 Streamlit app made to run again with small free models, Flan-T5 and MiniLM, with a recorded run that includes the wrong answers."
+  - shot: election-text
+    title: "Election talk, before and after"
+    url: "https://rafsunsheikh.github.io/bangladesh_election_pre_post_text_analysis/"
+    alt: "Project page titled 'Election talk, before and after' with a stacked bar chart of comments in five periods, coloured by sentiment label."
+    text: "Python text analysis of 26,421 Bangla social media comments around Bangladesh's 2026 election: sentiment labels, topics, top words and district mentions across five periods."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
