@@ -108,6 +108,31 @@ live:
     url: "https://rafsunsheikh.github.io/stop_vote_rigging/"
     alt: "Stop Vote Rigging: the project page with a screenshot of the result summary"
     text: "Each polling booth's result sheet is stored on IPFS, signed off by the booth's agents and recorded on an Ethereum smart contract. Learning project."
+  - shot: ptmodels
+    title: "ptmodels"
+    url: "https://rafsunsheikh.github.io/ptmodels/"
+    alt: "ptmodels: a results card ranking four image models by test accuracy above the PTMODELS wordmark"
+    text: "A Python package that trains up to 23 pre-trained Keras image models on your pictures and hands back one table ranking them."
+  - shot: image-upscaling
+    title: "Image upscaling"
+    url: "https://rafsunsheikh.github.io/image_upscaling/"
+    alt: "Image upscaling: a blurry-to-sharp cat photo with tiles for 4x EDSR and 8x LapSRN"
+    text: "A small Streamlit app that makes photos four or eight times larger with the EDSR and LapSRN networks, with real before and after crops and CPU timings."
+  - shot: asymmetric-encryption
+    title: "Asymmetric encryption"
+    url: "https://rafsunsheikh.github.io/asymmetric_encryption/"
+    alt: "Asymmetric encryption: the headline 'Public keys, step by step' beside a padlock framing the app"
+    text: "A Streamlit teaching app for RSA encryption, digital signatures and sign-then-encrypt, with a live browser demo. For learning only."
+  - shot: deep-web-research-mcp
+    title: "Deep Web Research MCP"
+    url: "https://rafsunsheikh.github.io/deep-web-research-mcp/"
+    alt: "Deep Web Research MCP: a URL checker refusing a private network address"
+    text: "A local MCP server that searches the web with SearXNG, pulls clean article text and ranks it, and refuses to fetch your own network."
+  - shot: simple-candidates-dapp
+    title: "Simple Candidates dApp"
+    url: "https://rafsunsheikh.github.io/simple_candidates_dapps/"
+    alt: "Simple Candidates dApp: the page headline 'Put a name on the chain'"
+    text: "A first Ethereum dApp: a Solidity contract that stores a candidate's name, read and changed from a web page. Learning project."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"

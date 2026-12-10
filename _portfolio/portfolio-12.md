@@ -9,6 +9,8 @@ short_title: "Image upscaling"
 kinds: [ai]
 summary: "Sharper images from two super-resolution models, EDSR and LapSRN."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/image_upscaling/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/image_upscaling"
 ---

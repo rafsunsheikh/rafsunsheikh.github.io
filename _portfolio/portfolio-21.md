@@ -9,6 +9,8 @@ short_title: "Deep Web Research MCP"
 kinds: [ai, tools]
 summary: "An MCP server that lets an AI assistant research the web from your own machine."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/deep-web-research-mcp/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/deep-web-research-mcp"
 ---
