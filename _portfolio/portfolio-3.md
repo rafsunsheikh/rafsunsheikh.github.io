@@ -9,6 +9,8 @@ short_title: "Forged signature detection"
 kinds: [ai]
 summary: "Transfer learning that spots forged handwritten signatures with 96.7% accuracy."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/signatureFraud/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/signatureFraud"
 ---
