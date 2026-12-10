@@ -9,6 +9,8 @@ short_title: "Solidity and a first dApp"
 kinds: [chain]
 summary: "Solidity exercises, then a first decentralised app."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/simple_candidates_dapps/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/simple_candidates_dapps"
 ---

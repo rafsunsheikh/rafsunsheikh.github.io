@@ -9,6 +9,8 @@ short_title: "ptmodels"
 kinds: [ai, tools]
 summary: "A Python package for image classification with pre-trained models."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/ptmodels/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/ptmodels"
   - label: "PyPI"

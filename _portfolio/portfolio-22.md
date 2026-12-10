@@ -9,6 +9,8 @@ short_title: "Asymmetric cryptography demo"
 kinds: [tools]
 summary: "An interactive app for teaching public-key cryptography."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/asymmetric_encryption/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/asymmetric_encryption"
 ---
