@@ -33,6 +33,26 @@ live:
     url: "https://rafsunsheikh.github.io/gso-1/"
     alt: "GSO-1: a dashboard of local projects and their health"
     text: "The staff officer for your machine: every project you own, running, healthy, one click from started."
+  - shot: pdfdown-listen
+    title: "pdfdown-listen"
+    url: "https://rafsunsheikh.github.io/pdfdown-listen-app/"
+    alt: "pdfdown-listen: a page with a playable audiobook sample of a research paper"
+    text: "Turn a PDF into an audiobook with chapters and a read-along e-book, all on your Mac. Free download."
+  - shot: betterwispr
+    title: "Bangla dictation (BetterWispr)"
+    url: "https://rafsunsheikh.github.io/betterwispr/"
+    alt: "BetterWispr Bangla build: a Mac dictation app with Whisper Large v3"
+    text: "Speak Bangla and get Bangla text on your Mac, offline. Early test build of an open source fork of BetterWispr."
+  - shot: bddt-lab
+    title: "mBridge lab"
+    url: "/bddt-lab/"
+    alt: "mBridge lab: a dashboard of five central banks and their digital currencies"
+    text: "A working model of the BIS mBridge platform: five central banks settle across borders on one laptop."
+  - shot: maverick-books
+    title: "Maverick Books"
+    url: "https://rafsunsheikh.github.io/maverick_books/"
+    alt: "Maverick Books: an ebook reader with a PDF to EPUB converter"
+    text: "An open source ebook reader that turns scanned PDFs, in English or Bengali, into EPUB books. Free for Mac."
   - shot: chronicle
     title: "The Chronicle of Light"
     url: "https://rafsunsheikh.github.io/The-Chronicle-of-Light/"
