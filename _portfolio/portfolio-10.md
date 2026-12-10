@@ -9,6 +9,8 @@ short_title: "THE World University Rankings app"
 kinds: [data]
 summary: "A web app for the Times Higher Education world rankings."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/THE_WUR/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/THE_WUR"
 ---

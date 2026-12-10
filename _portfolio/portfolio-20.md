@@ -9,6 +9,8 @@ short_title: "ClassCaption"
 kinds: [ai, tools]
 summary: "Live captions and translation for lectures, fully offline."
 links:
+  - label: "Project page"
+    url: "https://rafsunsheikh.github.io/ClassCaption/"
   - label: "GitHub"
     url: "https://github.com/rafsunsheikh/ClassCaption"
 ---
